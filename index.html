@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小勇士情緒成長計畫｜6歲兒童情緒管理家庭課程</title>
+<style>
+  :root{
+    --ink:#2d3436;
+    --soft:#636e72;
+    --bg:#fdfaf5;
+    --card:#ffffff;
+    --primary:#e17055;
+    --primary-soft:#ffeee8;
+    --blue:#0984e3;
+    --blue-soft:#e8f4fd;
+    --green:#00b894;
+    --green-soft:#e6f9f4;
+    --yellow:#fdcb6e;
+    --yellow-soft:#fff8e7;
+    --purple:#6c5ce7;
+    --purple-soft:#f0eeff;
+    --red-soft:#ffe9e9;
+    --line:#ece4d8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.8;
+    font-size:16px;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:24px 20px 80px;}
+
+  /* ===== 封面 ===== */
+  header.cover{
+    background:linear-gradient(135deg,#e17055 0%,#fdcb6e 100%);
+    border-radius:24px;
+    padding:48px 40px;
+    color:#fff;
+    margin-bottom:32px;
+    text-align:center;
+  }
+  header.cover .emoji{font-size:56px;margin-bottom:12px;}
+  header.cover h1{font-size:34px;letter-spacing:2px;margin-bottom:8px;}
+  header.cover p.sub{font-size:18px;opacity:.95;}
+  header.cover .tags{margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+  header.cover .tags span{
+    background:rgba(255,255,255,.25);
+    border:1px solid rgba(255,255,255,.5);
+    border-radius:999px;
+    padding:4px 16px;
+    font-size:14px;
+  }
+
+  /* ===== 目錄 ===== */
+  nav.toc{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:24px 28px;
+    margin-bottom:36px;
+  }
+  nav.toc h2{font-size:18px;margin-bottom:12px;color:var(--primary);}
+  nav.toc ol{padding-left:24px;columns:2;column-gap:40px;}
+  nav.toc li{margin-bottom:6px;}
+  nav.toc a{color:var(--ink);text-decoration:none;border-bottom:1px dashed #ccc;}
+  nav.toc a:hover{color:var(--primary);}
+
+  section{margin-bottom:48px;scroll-margin-top:20px;}
+  h2.sec{
+    font-size:26px;
+    padding-left:14px;
+    border-left:8px solid var(--primary);
+    margin-bottom:20px;
+    letter-spacing:1px;
+  }
+  h3{font-size:19px;margin:24px 0 10px;color:#4a3b32;}
+  p{margin-bottom:10px;}
+  .muted{color:var(--soft);font-size:14px;}
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:22px 26px;
+    margin-bottom:18px;
+    box-shadow:0 2px 6px rgba(0,0,0,.03);
+  }
+  .card.blue{background:var(--blue-soft);border-color:#cfe7fa;}
+  .card.green{background:var(--green-soft);border-color:#c9efe3;}
+  .card.yellow{background:var(--yellow-soft);border-color:#f5e6bd;}
+  .card.purple{background:var(--purple-soft);border-color:#ddd8f8;}
+  .card.pink{background:var(--primary-soft);border-color:#f7d5c8;}
+  .card.red{background:var(--red-soft);border-color:#f5c6c6;}
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    background:#fff;
+    border-radius:12px;
+    overflow:hidden;
+    margin:14px 0 20px;
+    font-size:15px;
+  }
+  th{background:#f6efe4;padding:10px 12px;text-align:left;font-weight:700;border-bottom:2px solid var(--line);}
+  td{padding:10px 12px;border-bottom:1px solid #f0eadf;vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+  .table-scroll{overflow-x:auto;}
+
+  .pill{
+    display:inline-block;
+    border-radius:999px;
+    padding:2px 12px;
+    font-size:13px;
+    font-weight:700;
+    margin-right:6px;
+  }
+  .pill.p1{background:var(--primary-soft);color:var(--primary);}
+  .pill.p2{background:var(--blue-soft);color:var(--blue);}
+  .pill.p3{background:var(--green-soft);color:var(--green);}
+  .pill.p4{background:var(--purple-soft);color:var(--purple);}
+
+  .week{
+    border:1px solid var(--line);
+    border-radius:16px;
+    background:#fff;
+    margin-bottom:26px;
+    overflow:hidden;
+  }
+  .week .week-head{
+    padding:16px 24px;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .week .week-head .num{
+    background:rgba(255,255,255,.25);
+    border-radius:10px;
+    padding:2px 12px;
+    font-weight:700;
+    font-size:14px;
+    white-space:nowrap;
+  }
+  .week .week-head h3{margin:0;color:#fff;font-size:20px;}
+  .week .week-body{padding:20px 24px;}
+  .w1 .week-head{background:linear-gradient(90deg,#e17055,#f0932b);}
+  .w2 .week-head{background:linear-gradient(90deg,#0984e3,#74b9ff);}
+  .w3 .week-head{background:linear-gradient(90deg,#00b894,#55efc4);}
+  .w4 .week-head{background:linear-gradient(90deg,#6c5ce7,#a29bfe);}
+  .w5 .week-head{background:linear-gradient(90deg,#d63031,#e17055);}
+  .w6 .week-head{background:linear-gradient(90deg,#e84393,#fd79a8);}
+
+  ul.clean{padding-left:22px;margin-bottom:10px;}
+  ul.clean li{margin-bottom:8px;}
+  ol.clean{padding-left:22px;margin-bottom:10px;}
+  ol.clean li{margin-bottom:8px;}
+
+  .talk{
+    background:#fbf7ef;
+    border-left:5px solid var(--yellow);
+    border-radius:0 12px 12px 0;
+    padding:12px 18px;
+    margin:10px 0 16px;
+    font-size:15px;
+  }
+  .talk b{color:#b07d1a;}
+
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:720px){.two-col{grid-template-columns:1fr;} nav.toc ol{columns:1;}}
+
+  .dont{background:var(--red-soft);border-radius:12px;padding:14px 18px;}
+  .dont h4{color:#c0392b;margin-bottom:6px;}
+  .do{background:var(--green-soft);border-radius:12px;padding:14px 18px;}
+  .do h4{color:#00845f;margin-bottom:6px;}
+
+  .step{
+    display:flex;
+    gap:16px;
+    margin-bottom:14px;
+    align-items:flex-start;
+  }
+  .step .n{
+    flex:0 0 40px;
+    height:40px;
+    border-radius:50%;
+    background:var(--primary);
+    color:#fff;
+    font-weight:700;
+    font-size:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .step .t b{display:block;font-size:16px;}
+  .step .t{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 18px;flex:1;}
+
+  .thermo{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;}
+  .thermo div{
+    flex:1;
+    min-width:140px;
+    border-radius:12px;
+    padding:12px 14px;
+    color:#fff;
+    font-size:14px;
+  }
+  .thermo .t1{background:#00b894;}
+  .thermo .t2{background:#fdcb6e;color:#6b5310;}
+  .thermo .t3{background:#f0932b;}
+  .thermo .t4{background:#d63031;}
+  .thermo b{display:block;font-size:17px;margin-bottom:4px;}
+
+  footer{
+    text-align:center;
+    color:var(--soft);
+    font-size:13px;
+    padding-top:24px;
+    border-top:1px solid var(--line);
+  }
+
+  @media print{
+    body{background:#fff;font-size:13px;}
+    header.cover{border-radius:0;}
+    .week,.card{break-inside:avoid;}
+    nav.toc{display:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ================= 封面 ================= -->
+<header class="cover">
+  <div class="emoji">🦁💪</div>
+  <h1>小勇士情緒成長計畫</h1>
+  <p class="sub">6 歲孩子的情緒表達 × 彈性思考 × 自信心 家庭訓練課程（12 週）</p>
+  <div class="tags">
+    <span>🏠 家長帶領</span>
+    <span>⏱ 每天 15–20 分鐘</span>
+    <span>🎮 遊戲化設計</span>
+    <span>🏫 可與幼兒園老師配合</span>
+  </div>
+</header>
+
+<!-- ================= 目錄 ================= -->
+<nav class="toc">
+  <h2>📖 目錄</h2>
+  <ol>
+    <li><a href="#understand">先讀懂孩子：行為背後的訊號</a></li>
+    <li><a href="#mindset">家長三大心法（課程成敗關鍵）</a></li>
+    <li><a href="#overview">12 週課程總覽</a></li>
+    <li><a href="#weeks">每階段詳細課程內容</a></li>
+    <li><a href="#daily">每日固定練習（貫穿全程）</a></li>
+    <li><a href="#sos">崩潰當下的急救 SOP</a></li>
+    <li><a href="#scripts">家長話術對照表</a></li>
+    <li><a href="#reward">獎勵系統：勇士徽章集點</a></li>
+    <li><a href="#teacher">與幼兒園老師的合作方式</a></li>
+    <li><a href="#books">推薦繪本與資源</a></li>
+    <li><a href="#pro">什麼時候該找專業協助</a></li>
+  </ol>
+</nav>
+
+<!-- ================= 1. 讀懂孩子 ================= -->
+<section id="understand">
+  <h2 class="sec">1️⃣ 先讀懂孩子：行為背後的訊號</h2>
+  <p>老師觀察到的狀況，整理起來其實指向一件核心的事：<b>孩子的「情緒」跑得比「語言」快很多</b>。他不是故意搗蛋，而是身體先行動了（躺地上、撞東西、捏、罵人），因為他還沒有工具把心裡的感覺變成話說出來。</p>
+
+  <div class="two-col">
+    <div class="card pink">
+      <h3 style="margin-top:0">🔍 老師看到的表面行為</h3>
+      <ul class="clean">
+        <li>上課不拿書、躺地上匍匐去找老師</li>
+        <li>情緒卡住就拖拉、撞東西、捏</li>
+        <li>同學不借東西就崩潰、一直罵</li>
+        <li>固執、堅持自己的規則和方式</li>
+        <li>急躁、持續力不穩、容易放棄</li>
+        <li>用「笑」帶過（掩飾尷尬和挫折）</li>
+      </ul>
+    </div>
+    <div class="card blue">
+      <h3 style="margin-top:0">💙 行為底下真正的需求</h3>
+      <ul class="clean">
+        <li><b>「我不知道怎麼說我的不爽」</b>→ 需要情緒詞彙和表達句型</li>
+        <li><b>「照我的規則走我才有安全感」</b>→ 固執常是沒安全感的保護殼</li>
+        <li><b>「我怕做不好，乾脆不要做」</b>→ 逃避（不拿書）比失敗安全</li>
+        <li><b>「我需要確定你們愛我」</b>→ 手足競爭下的注意力需求</li>
+        <li><b>「我的身體需要出口」</b>→ 撞、捏可能也是感覺刺激的需求</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card yellow">
+    <h3 style="margin-top:0">🎯 本課程要培養的四個能力</h3>
+    <p><span class="pill p1">能力一</span><b>情緒辨識</b>：知道自己現在是什麼感覺、有多強。</p>
+    <p><span class="pill p2">能力二</span><b>自我冷靜</b>：情緒上來時，有方法讓身體降溫，而不是撞和捏。</p>
+    <p><span class="pill p3">能力三</span><b>口語表達與求助</b>：用句子說出需求，取代躺地和罵人。</p>
+    <p><span class="pill p4">能力四</span><b>彈性與挫折忍受</b>：接受「不是每次都照我的方式」，失敗了可以再試。</p>
+  </div>
+</section>
+
+<!-- ================= 2. 家長心法 ================= -->
+<section id="mindset">
+  <h2 class="sec">2️⃣ 家長三大心法（課程成敗關鍵）</h2>
+
+  <div class="step">
+    <div class="n">1</div>
+    <div class="t">
+      <b>先連結，再糾正（Connect before Correct）</b>
+      孩子情緒上來時，大腦負責理智的部分是「斷線」的，這時講道理他完全聽不進去。順序永遠是：<b>安撫情緒 → 等冷靜 → 才討論行為</b>。他「理解但不想要」，正是因為大人常在他還在情緒裡時就急著講道理。
+    </div>
+  </div>
+  <div class="step">
+    <div class="n">2</div>
+    <div class="t">
+      <b>把行為和孩子分開</b>
+      罵的是行為，不是人。「撞東西不可以」和「你是壞小孩」是完全不同的訊息。內心自卑的孩子對「否定他這個人」的話極度敏感，會直接啟動防衛（固執、唱反調、假笑）。
+    </div>
+  </div>
+  <div class="step">
+    <div class="n">3</div>
+    <div class="t">
+      <b>讚美「過程」，不讚美「聰明」</b>
+      自信心起伏大、易放棄的孩子，需要的是「努力被看見」。把「你好棒」「你好聰明」換成「我看到你剛剛很想生氣，但你有先深呼吸，這個很難耶，你做到了」。具體讚美過程，他才會相信自己「有能力變好」，而不是害怕「下次做不好就露餡」。
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. 課程總覽 ================= -->
+<section id="overview">
+  <h2 class="sec">3️⃣ 12 週課程總覽</h2>
+  <p>課程分成 6 個階段、每階段 2 週。順序有意義：<b>先給工具（辨識、冷靜），再練表達，最後才挑戰他最難的彈性與合作</b>。請不要跳關。</p>
+  <div class="table-scroll">
+  <table>
+    <tr><th>階段</th><th>週次</th><th>主題</th><th>目標行為</th><th>對應老師提出的問題</th></tr>
+    <tr><td>①</td><td>第 1–2 週</td><td>🎨 認識情緒：我的心情有名字</td><td>能說出至少 6 種情緒名稱，會用情緒溫度計</td><td>無法表達情緒</td></tr>
+    <tr><td>②</td><td>第 3–4 週</td><td>🐢 冷靜超能力：烏龜技巧</td><td>生氣時能做出「停－呼吸－抱自己」動作</td><td>拖拉撞東西、捏、卡住</td></tr>
+    <tr><td>③</td><td>第 5–6 週</td><td>🗣 用說的最厲害：表達句型</td><td>能用固定句型說出不爽和需求</td><td>崩潰罵人、躺地上</td></tr>
+    <tr><td>④</td><td>第 7–8 週</td><td>🔄 計畫 B 小達人：彈性思考</td><td>遇到「跟預期不一樣」能接受替代方案</td><td>不知變通、太固執、自己的規則</td></tr>
+    <tr><td>⑤</td><td>第 9–10 週</td><td>🤝 合作小隊長：輪流與等待</td><td>能輪流、能等待、被拒絕不崩潰</td><td>不合作、弄同學、借不到就罵</td></tr>
+    <tr><td>⑥</td><td>第 11–12 週</td><td>🌱 失敗沒關係：挫折與自信</td><td>做不好時能說「再試一次」而不是放棄</td><td>易放棄、急躁、內心自卑</td></tr>
+  </table>
+  </div>
+  <p class="muted">※ 每階段結束不代表該能力「畢業」，之後仍要持續複習。12 週後可依孩子狀況重複弱項階段。</p>
+</section>
+
+<!-- ================= 4. 每週詳細 ================= -->
+<section id="weeks">
+  <h2 class="sec">4️⃣ 每階段詳細課程內容</h2>
+
+  <!-- 階段 1 -->
+  <div class="week w1">
+    <div class="week-head">
+      <span class="num">第 1–2 週</span>
+      <h3>🎨 認識情緒：我的心情有名字</h3>
+    </div>
+    <div class="week-body">
+      <p><b>為什麼從這裡開始：</b>孩子「不知道怎麼表達不爽」，第一步不是教他忍耐，而是給他<b>詞彙</b>。說得出來的情緒，才管得住。</p>
+
+      <h3>📌 本週親子活動（每天選 1–2 個，約 15 分鐘）</h3>
+      <ul class="clean">
+        <li><b>活動 1：情緒臉譜卡 DIY</b> — 和孩子一起畫 8 張臉：開心、生氣、難過、害怕、緊張、失望、嫉妒、得意。畫的時候聊「你什麼時候有過這個臉？」（自己做的卡他更願意用）。</li>
+        <li><b>活動 2：情緒溫度計</b> — 做一張四格溫度表貼在家裡明顯處（見下方）。每天洗澡前全家輪流指一次「我今天最高到哪一格、因為什麼」。<b>爸媽要先示範</b>：「我今天塞車到橘色，我有點煩躁。」</li>
+        <li><b>活動 3：繪本共讀 + 指認</b> — 讀情緒主題繪本（見資源區），讀到角色有情緒時暫停問：「你猜他現在是哪張臉？」只指認、不說教。</li>
+        <li><b>活動 4：情緒猜猜樂</b> — 輪流用表情和動作演一種情緒讓對方猜，猜對得一分。讓他發現「情緒是可以被看見和說出來的」。</li>
+      </ul>
+
+      <h3>🌡 情緒溫度計（照這個做一張貼牆上）</h3>
+      <div class="thermo">
+        <div class="t1"><b>1 綠色 😊</b>平靜、開心<br>我很好</div>
+        <div class="t2"><b>2 黃色 😐</b>有點煩、有點急<br>我需要注意了</div>
+        <div class="t3"><b>3 橘色 😠</b>很生氣、很想哭<br>我需要幫忙</div>
+        <div class="t4"><b>4 紅色 🌋</b>火山爆發<br>我需要冷靜角</div>
+      </div>
+
+      <div class="talk">💬 <b>本週家長關鍵句：</b>「你現在的心情是哪一張臉？」「你的溫度到幾號了？」——目標是讓「指出情緒」變成全家的日常語言。他還說不出口時，允許他用<b>指的</b>。</div>
+
+      <p><b>✅ 過關標準：</b>孩子在平靜時，能主動或被問時說出／指出自己的情緒與溫度。（不要求他在爆炸當下做到，那是後面的課。）</p>
+    </div>
+  </div>
+
+  <!-- 階段 2 -->
+  <div class="week w2">
+    <div class="week-head">
+      <span class="num">第 3–4 週</span>
+      <h3>🐢 冷靜超能力：烏龜技巧</h3>
+    </div>
+    <div class="week-body">
+      <p><b>為什麼是這個：</b>撞東西、捏、拖拉，是他的身體在「洩壓」。我們不是叫他不准洩壓，而是給他<b>不會傷人傷己的洩壓方法</b>，並練到變反射動作。</p>
+
+      <h3>📌 核心教學：烏龜三步驟（每天演練，像消防演習）</h3>
+      <ol class="clean">
+        <li><b>停！</b>感覺到溫度到橘色，對自己說「停」（可以做出手掌暫停的手勢）。</li>
+        <li><b>縮進龜殼</b>：雙手抱住自己、頭低下來（或抱枕頭），像烏龜縮進殼裡。</li>
+        <li><b>龜殼裡呼吸 3 次</b>：慢慢吸氣 4 秒、像吹熱湯一樣呼氣 4 秒，做 3 次再出殼。</li>
+      </ol>
+      <p><b>練習方式：</b>每天用「假裝遊戲」演練 2–3 回合。爸媽演倒霉事（「啊！積木被弟弟撞倒了！」），孩子練習做烏龜。做到就蓋一個章。<b>一定要在他心情好的時候練</b>，練 50 次平靜的，才換得到 1 次爆炸時用得出來。</p>
+
+      <h3>📌 布置「冷靜角」（不是罰站角！）</h3>
+      <ul class="clean">
+        <li>家裡找一個小角落，放：抱枕、他喜歡的娃娃、情緒臉譜卡、可以捏的減壓球或黏土、幾本書。</li>
+        <li>和孩子一起佈置、一起取名字（例如「充電站」「龜殼屋」）。</li>
+        <li>規則：<b>去冷靜角不是處罰，是充電</b>。任何人（包括爸媽）覺得快爆炸都可以去。爸媽請刻意示範：「我有點煩躁，我去充電站坐一下。」</li>
+        <li>他在捏、撞的當下，引導到冷靜角捏減壓球、搥抱枕——把「需要用力」的需求導到安全出口。</li>
+      </ul>
+
+      <div class="talk">💬 <b>本週家長關鍵句：</b>「你的溫度變橘色了，要不要做烏龜？」「需要去充電站嗎？我陪你去。」——前期都要<b>陪同</b>，不是把他一個人丟過去。</div>
+
+      <p><b>✅ 過關標準：</b>在大人提醒下，孩子願意做烏龜呼吸或去冷靜角（十次裡有三、四次成功就算大進步）。</p>
+    </div>
+  </div>
+
+  <!-- 階段 3 -->
+  <div class="week w3">
+    <div class="week-head">
+      <span class="num">第 5–6 週</span>
+      <h3>🗣 用說的最厲害：表達句型</h3>
+    </div>
+    <div class="week-body">
+      <p><b>為什麼是這個：</b>孩子「行動 &gt; 思考表達」，所以我們直接給他<b>現成的句子模板</b>，讓表達的難度降到最低。就像教他背咒語，情緒來了唸咒語就好。</p>
+
+      <h3>📌 三句魔法咒語（做成卡片，家裡幼兒園各一份）</h3>
+      <div class="table-scroll">
+      <table>
+        <tr><th>情境</th><th>魔法句型</th><th>取代的行為</th></tr>
+        <tr><td>不想做 / 不會做</td><td>「我需要幫忙」或「我可以等一下再做嗎？」</td><td>躺地上、不拿書</td></tr>
+        <tr><td>被拒絕、借不到</td><td>「好吧，那我等你用完」或「那可以換這個跟你換嗎？」</td><td>崩潰、罵人</td></tr>
+        <tr><td>生氣、不爽</td><td>「我在生氣，因為______。我希望______。」</td><td>撞東西、捏</td></tr>
+      </table>
+      </div>
+
+      <h3>📌 本週親子活動</h3>
+      <ul class="clean">
+        <li><b>活動 1：咒語角色扮演</b> — 用娃娃演出幼兒園場景（同學不借東西、老師叫拿書），先讓娃娃「演錯的」（躺地上大叫），問孩子「牠可以怎麼說？」，再讓孩子教娃娃唸咒語。<b>孩子當老師的效果比被教好十倍。</b></li>
+        <li><b>活動 2：家庭實戰</b> — 在家裡刻意製造小型被拒情境（例如「這塊蛋糕媽媽要先吃」），他若用說的表達，<b>大大讚美並盡量滿足或給替代方案</b>，讓他體驗「用說的真的有用」。</li>
+        <li><b>活動 3：睡前心情回顧</b> — 每晚問三題：「今天最開心的事？」「今天有沒有不爽的事？」「下次可以怎麼說？」只聊 5 分鐘，不說教。</li>
+      </ul>
+
+      <div class="talk">💬 <b>本週家長關鍵句：</b>當他又用行動表達時，蹲下來、平視、慢慢說：「我知道你在生氣（先接情緒）。用說的，我才幫得了你。你要說『我在生氣，因為…』」必要時<b>幫他把句子講一半，讓他接完</b>。</div>
+
+      <p><b>⚠️ 重要：</b>他用說的表達之後，大人「必須」認真回應，即使不能答應也要給選項。如果他好好說了卻被忽略，咒語就作廢了。</p>
+      <p><b>✅ 過關標準：</b>一週內至少 3 次，在提示下用句型表達，而不是直接行動。</p>
+    </div>
+  </div>
+
+  <!-- 階段 4 -->
+  <div class="week w4">
+    <div class="week-head">
+      <span class="num">第 7–8 週</span>
+      <h3>🔄 計畫 B 小達人：彈性思考</h3>
+    </div>
+    <div class="week-body">
+      <p><b>為什麼是這個：</b>固執、堅持自己的規則，對他來說是<b>安全感的來源</b>——世界照我預期走，我才不會失控。所以解方不是硬掰他，而是讓他練習「計畫改變了，我也不會怎麼樣」，一次一小步。</p>
+
+      <h3>📌 本週親子活動</h3>
+      <ul class="clean">
+        <li><b>活動 1：計畫 B 遊戲</b> — 做一疊「意外卡」🃏。玩遊戲或做活動時抽卡：「下雨了不能去公園！」「積木紅色的用完了！」抽到後全家一起大喊口號：<b>「沒關係！計畫 B！」</b>然後一起想 2 個替代方案，讓孩子選一個。把「計畫被打亂」變成遊戲關卡而不是災難。</li>
+        <li><b>活動 2：預告 + 選擇題</b> — 生活中所有轉換提前預告：「再 10 分鐘要洗澡囉」「再 5 分鐘」「最後 1 分鐘」。轉換時給<b>二選一</b>：「你要自己走去浴室，還是要我背你去？」（兩個選項都是大人可接受的）——固執的孩子拿到「選擇權」，配合度會大幅提升。</li>
+        <li><b>活動 3：交換規則日</b> — 每週一次玩桌遊時宣布「今天用弟弟／媽媽的規則玩」。先從他不太在意的遊戲開始，練習「照別人的方式也可以玩得開心」。</li>
+        <li><b>活動 4：爸媽示範失控</b> — 爸媽刻意在生活中示範：「唉呀我想煮的菜沒有了……沒關係！計畫 B！我們改吃麵。」示範的力量最大。</li>
+      </ul>
+
+      <div class="talk">💬 <b>本週家長關鍵句：</b>「跟你想的不一樣，很嘔對不對？（接情緒）……好，我們來想計畫 B。你要 A 還是 B？」<b>永遠是：接情緒 → 口號 → 給選擇。</b></div>
+
+      <p><b>✅ 過關標準：</b>在預告和選擇題的協助下，日常轉換（收玩具、出門、洗澡）的爆炸次數有感下降。</p>
+    </div>
+  </div>
+
+  <!-- 階段 5 -->
+  <div class="week w5">
+    <div class="week-head">
+      <span class="num">第 9–10 週</span>
+      <h3>🤝 合作小隊長：輪流、等待、被拒絕</h3>
+    </div>
+    <div class="week-body">
+      <p><b>為什麼是這個：</b>「弄同學」「借不到就罵」的核心，是他不會處理<b>等待</b>和<b>被拒絕</b>。前面已有冷靜工具和表達句型，這兩週把它們用到人際情境。</p>
+
+      <h3>📌 本週親子活動</h3>
+      <ul class="clean">
+        <li><b>活動 1：輪流桌遊特訓</b> — 每天一場需要輪流的桌遊（撲克牌、疊疊樂、記憶配對）。重點練兩件事：<b>等別人的回合</b>（等待時可以幫對方加油）、<b>輸了說「好可惜，再一局！」</b>。爸媽偶爾故意輸，示範漂亮的輸法：「哇輸了好嘔！……好可惜，再一局！」</li>
+        <li><b>活動 2：被拒絕演習</b> — 角色扮演「同學說不要」：孩子來借玩具，媽媽演同學說「我還在玩，不要」。教他咒語：「好吧，那你用完換我」＋走開去玩別的。演成功給大讚美。然後<b>互換角色</b>，讓他當拒絕的人，體會「拒絕別人不等於討厭他」。</li>
+        <li><b>活動 3：手足合作任務</b> — 每週 2–3 次設計「必須兩人合力才能完成」的任務（合力搬東西領點心、兩人一組完成拼圖）。獎勵發給「小隊」不發給個人，讓他體驗「跟別人合作會贏」而不是「弟妹是搶資源的對手」。</li>
+        <li><b>活動 4：等待肌肉訓練</b> — 生活中創造小等待：「等我數到 20 就換你」，等到就大力肯定「你剛剛等了！這就是忍耐的超能力」。從 20 秒慢慢拉長。</li>
+      </ul>
+
+      <div class="talk">💬 <b>本週家長關鍵句：</b>「他說不要，你好失望對不對？被拒絕真的不舒服。……那你的咒語是什麼？」——先接住失望，再提示工具，<b>不要跳過接情緒直接糾正</b>。</div>
+
+      <p><b>✅ 過關標準：</b>在家和手足發生「不借」衝突時，至少一半的次數能不動手、用說的或找大人。</p>
+    </div>
+  </div>
+
+  <!-- 階段 6 -->
+  <div class="week w6">
+    <div class="week-head">
+      <span class="num">第 11–12 週</span>
+      <h3>🌱 失敗沒關係：挫折忍受與真自信</h3>
+    </div>
+    <div class="week-body">
+      <p><b>為什麼是這個：</b>「看起來自信、內心自卑」「易放棄」「用笑掩飾」——他把自我價值綁在「表現好不好」上。這兩週（以及之後的每一天）要傳遞的訊息是：<b>你的價值不靠表現，失敗是練功不是丟臉。</b></p>
+
+      <h3>📌 本週親子活動</h3>
+      <ul class="clean">
+        <li><b>活動 1：全家搞砸分享會</b> — 每週一次晚餐時間，每個人（爸媽先講！）分享「我這週搞砸的一件事＋我後來怎麼辦」。講完全家鼓掌喊「失敗萬歲，再試一次！」。目的：讓他親眼看到<b>大人也會失敗，而且失敗可以笑著講</b>。</li>
+        <li><b>活動 2：「還不會」魔法字</b> — 教他把「我不會！」加一個字變「我<b>還</b>不會」。聽到他說不會，就提示：「還～不會，那我們練哪一小步？」把大目標切成他一定做得到的小步。</li>
+        <li><b>活動 3：挑戰剛剛好的任務</b> — 每週給他 1–2 個「跳一下搆得到」的任務（自己扣釦子、拼一個新拼圖、幫忙打蛋）。太簡單沒感覺，太難會放棄，<b>剛好有點難、努力就能成功</b>的經驗才長自信。完成後的讚美永遠指向過程：「你剛剛失敗兩次都沒放棄耶。」</li>
+        <li><b>活動 4：進步相簿</b> — 用手機幫他的作品、學會的事拍照，每週一起回顧：「你看你上個月還不會這個！」讓他「看見」自己在變強。</li>
+      </ul>
+
+      <div class="talk">💬 <b>本週家長關鍵句：</b>他放棄或假笑帶過時：「這個好難，你有點挫折齁（點破但不戳破）。沒關係，今天不想弄可以先休息，但我知道你<b>還</b>不會而已，不是不會。」</div>
+
+      <p><b>✅ 過關標準：</b>遇到困難時，發脾氣或放棄之前，開始出現「再試一次」「我還不會」「幫我一下」這類語言。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. 每日固定 ================= -->
+<section id="daily">
+  <h2 class="sec">5️⃣ 每日固定練習（12 週全程，一天都不能少的是第 1 項）</h2>
+
+  <div class="card green">
+    <h3 style="margin-top:0">⭐ 1. 專屬時光 10 分鐘（本課程最重要的一項）</h3>
+    <p>每天固定 10–15 分鐘，<b>一對一、不帶手足、不帶手機</b>，玩他選的遊戲，全程跟隨他主導、不指導、不糾正、不趁機說教。可以取名叫「勇士時間」。</p>
+    <p><b>為什麼這是關鍵：</b>他和手足搶注意力、內心沒安全感——很多失控行為其實是在問「你們還愛我嗎？」。專屬時光是直接把答案存進他心裡的方法。<b>安全感的桶子滿了，後面所有技巧的學習速度都會加倍。</b></p>
+    <p class="muted">※ 規則：這 10 分鐘不能因為他白天表現不好而取消。表現和愛必須脫鉤，這正是治「自卑」的藥。</p>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <h3 style="margin-top:0">🌡 2. 晚間溫度計時間（3 分鐘）</h3>
+      <p>洗澡前或睡前，全家輪流報告今日情緒溫度＋原因。爸媽先講、講真的。</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">🐢 3. 烏龜演習（2 分鐘）</h3>
+      <p>心情好時演練一回合烏龜三步驟，做到就在集點卡蓋章。技能要靠平時重複，才能在爆炸時自動跑出來。</p>
+    </div>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <h3 style="margin-top:0">🏃 4. 白天放電 30 分鐘以上</h3>
+      <p>跑、跳、爬、盪鞦韆、騎車。他有撞、捏這類「用力」的需求，身體的能量有正常出口，教室裡的失控會直接變少。也可在家安排搬「重物」小任務（幫忙提水壺、搬椅子），深壓覺有安定效果。</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">😴 5. 顧好睡眠</h3>
+      <p>6 歲需要 10–11 小時睡眠。睡不夠的孩子，情緒控制力直接砍半——所有課程都救不回睡眠不足。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6. SOS ================= -->
+<section id="sos">
+  <h2 class="sec">6️⃣ 崩潰當下的急救 SOP（印下來貼冰箱）</h2>
+  <p>他正在爆炸（躺地、撞、捏、罵）的當下，照這個順序做。<b>目標不是立刻讓他停，而是安全地陪他把浪頭過完。</b></p>
+
+  <div class="step"><div class="n">1</div><div class="t"><b>確保安全，降低刺激</b>移開危險物品、拉開被弄的手足或同學。自己蹲低、放慢、壓低音量——你越大聲，他燒越旺。</div></div>
+  <div class="step"><div class="n">2</div><div class="t"><b>只接情緒，不講道理</b>短句重複：「你很生氣。」「你氣到不行了。」不問為什麼、不分析對錯、不威脅（「你再這樣就…」只會火上加油）。</div></div>
+  <div class="step"><div class="n">3</div><div class="t"><b>提示工具（一次就好）</b>「要做烏龜嗎？」「要去充電站嗎？我陪你。」他不要就不勉強，安靜陪在旁邊等。</div></div>
+  <div class="step"><div class="n">4</div><div class="t"><b>等浪頭過（通常 2–10 分鐘）</b>孩子哭聲變小、身體變軟、開始看你，才是「回線上」的訊號。這之前說的任何道理都是白說。</div></div>
+  <div class="step"><div class="n">5</div><div class="t"><b>復盤（冷靜後 or 當天稍晚，2 分鐘就好）</b>三句話：①「剛剛你很生氣，因為＿＿對不對？」②「生氣可以，但是撞東西／捏人不行。」③「下次你可以說＿＿，或做烏龜。」然後<b>翻篇，不秋後算帳</b>。</div></div>
+
+  <div class="card red">
+    <h3 style="margin-top:0">🚫 當下絕對不要做的事</h3>
+    <ul class="clean">
+      <li>比大聲、威脅、當眾羞辱（「大家都在看你羞羞臉」→ 直接重擊他脆弱的自尊）</li>
+      <li>在他情緒最高點講道理、要他道歉</li>
+      <li>因為怕他鬧就讓步答應原本不行的事（他會學到：崩潰＝有效）</li>
+      <li>事後貼標籤：「你就是這麼固執／愛生氣」</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 7. 話術表 ================= -->
+<section id="scripts">
+  <h2 class="sec">7️⃣ 家長話術對照表</h2>
+  <div class="table-scroll">
+  <table>
+    <tr><th style="width:33%">情境</th><th>😤 忍住不說</th><th>💬 改成這樣說</th></tr>
+    <tr><td>他不肯拿書／不肯配合</td><td>「大家都做了就你不做！」</td><td>「這個好像有點難開始齁。你要自己拿，還是我們一起拿？」（給選擇）</td></tr>
+    <tr><td>他崩潰大罵</td><td>「不准罵人！再罵試試看！」</td><td>「你氣壞了。（等他小聲一點）用說的，我才知道怎麼幫你。」</td></tr>
+    <tr><td>他堅持自己的規則</td><td>「你怎麼這麼固執！」</td><td>「你很喜歡你的方式。這次先照規則玩，等一下再玩一場你的玩法。」</td></tr>
+    <tr><td>他要放棄</td><td>「這麼簡單就放棄？」</td><td>「你是<b>還</b>不會。要不要先做最小的那一步就好？」</td></tr>
+    <tr><td>他做到了</td><td>「你好棒／好聰明！」</td><td>「你剛剛很想生氣但是你先深呼吸了，這超難的，你做到了！」（具體＋過程）</td></tr>
+    <tr><td>他用笑掩飾挫折</td><td>（跟著笑笑就過去）</td><td>「我猜你其實有點難過齁？沒關係，難過可以說出來。」</td></tr>
+    <tr><td>他搶手足的注意力</td><td>「你是哥哥要讓弟弟！」</td><td>「你也想要媽媽陪。等我 5 分鐘，然後是你的勇士時間。」（然後務必兌現）</td></tr>
+    <tr><td>他弄同學／弄手足</td><td>「你為什麼要弄他！」</td><td>「你想跟他玩對不對？弄他他會討厭你。你可以說『我可以一起玩嗎？』」</td></tr>
+  </table>
+  </div>
+</section>
+
+<!-- ================= 8. 獎勵 ================= -->
+<section id="reward">
+  <h2 class="sec">8️⃣ 獎勵系統：勇士徽章集點卡</h2>
+  <div class="card yellow">
+    <h3 style="margin-top:0">🏅 規則設計</h3>
+    <ul class="clean">
+      <li><b>只加點、永不扣點。</b>扣點對沒安全感的孩子是毒藥，會讓他直接放棄整個系統。</li>
+      <li>集點給的是「行為」不是「結果」：做烏龜呼吸 ✚1、用說的表達不爽 ✚1、接受計畫 B ✚1、等待輪流 ✚1、練習演習 ✚1。</li>
+      <li>門檻要低到<b>第一天就能得點</b>，讓他先體驗成功。</li>
+      <li>獎勵優先用「特權」而非物質：多 10 分鐘專屬時光、決定週末去哪、當一天菜單隊長、和爸爸單獨出門買早餐。</li>
+      <li>兌換階梯：5 點小獎 → 15 點中獎 → 30 點大獎（和孩子一起訂，寫在卡上）。</li>
+      <li>給點時大聲說出原因：「這一點是因為你剛剛<b>用說的</b>！」——點數只是載體，<b>被看見</b>才是真獎勵。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 9. 老師合作 ================= -->
+<section id="teacher">
+  <h2 class="sec">9️⃣ 與幼兒園老師的合作方式</h2>
+  <p>家裡練的工具，要讓老師知道並使用同一套語言，效果才會出現在教室。建議和老師約 10 分鐘，交付以下內容：</p>
+  <div class="card blue">
+    <ul class="clean">
+      <li><b>共用暗號：</b>請老師在他快爆炸時說同一句話：「溫度幾號了？要做烏龜嗎？」並提供一份小的情緒臉譜卡和句型卡放在教室。</li>
+      <li><b>教室冷靜角：</b>詢問教室是否有角落可以當他的「充電站」，快爆炸時允許他去坐 2 分鐘（去冷靜角 ≠ 處罰，需要跟老師說明）。</li>
+      <li><b>轉換預告：</b>請老師在活動轉換前單獨給他一個提前提醒（「再兩分鐘要拿書囉」），並盡量給二選一（「你要現在拿，還是老師數到十的時候拿？」）。</li>
+      <li><b>接住成功：</b>請老師在他有任何一次「用說的」「有等待」「有配合」時，具體肯定他，哪怕只成功一半。並簡單記下好表現讓家長知道，回家再被肯定一次＋集點。</li>
+      <li><b>找中文老師是資源不是問題：</b>他會匍匐去找中文老師，代表那位老師是他的安全堡壘。可以請那位老師當「教練」角色：「你先做烏龜，做完老師去看你。」把依附轉化為引導的槓桿。</li>
+      <li><b>每兩週同步一次：</b>用聯絡簿或訊息簡短同步「這兩週在家練什麼咒語」，讓老師可以同步提示。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 10. 資源 ================= -->
+<section id="books">
+  <h2 class="sec">🔟 推薦繪本與資源</h2>
+  <div class="two-col">
+    <div class="card">
+      <h3 style="margin-top:0">📚 情緒認識與表達</h3>
+      <ul class="clean">
+        <li>《我的感覺》系列（我好生氣、我好難過…）— 康娜莉雅．史貝蔓</li>
+        <li>《菲菲生氣了——非常、非常的生氣》— 莫莉．卞</li>
+        <li>《生氣王子》《愛哭公主》— 賴馬</li>
+        <li>《彩色怪獸》— 安娜．耶拿絲（情緒分類入門）</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">📚 彈性、挫折與自信</h3>
+      <ul class="clean">
+        <li>《我變成一隻噴火龍了！》— 賴馬（生氣的後果）</li>
+        <li>《點》《有點樣子》— 彼德．雷諾茲（不敢嘗試、怕做不好）</li>
+        <li>《美麗的錯誤》— 科琳娜．盧肯（失敗變禮物）</li>
+        <li>《短耳兔》系列 — 達文茜（接納自己）</li>
+      </ul>
+    </div>
+  </div>
+  <p class="muted">※ 繪本使用要領：平常心情好的時候讀，讀完聊角色不聊他本人（「菲菲後來怎麼辦？」而不是「你看你就跟他一樣」）。</p>
+</section>
+
+<!-- ================= 11. 專業 ================= -->
+<section id="pro">
+  <h2 class="sec">1️⃣1️⃣ 什麼時候該找專業協助</h2>
+  <p>這份課程處理的是常見的情緒發展議題，多數孩子在一致的引導下 2–3 個月會有明顯進步。但如果出現以下情況，建議尋求專業評估——<b>評估不是給孩子貼標籤，而是幫大人拿到更精準的說明書</b>：</p>
+  <div class="card purple">
+    <ul class="clean">
+      <li>認真執行 8–12 週後，崩潰的頻率、強度、時間長度都沒有改善。</li>
+      <li>撞、捏、拖拉等「尋求身體刺激」的行為非常頻繁且不分場合——可考慮<b>職能治療（OT）評估</b>，看是否有感覺統合方面的需求（他的「撞東西、捏、需要用力」值得評一次）。</li>
+      <li>固執已影響生活多數層面（吃、穿、路線、順序都不能變）、難以理解他人想法、社交困難跨越所有情境——可掛<b>兒童心智科／兒童發展聯合評估中心</b>做整體發展評估。</li>
+      <li>出現傷害自己的行為、說出負面的自我評價（「我最爛」「不要我了」）頻率變高。</li>
+      <li>大班了，也可請幼兒園協助轉介縣市的<b>學前特教巡迴輔導或早療資源</b>（6 歲前資源最多，越早用越好）。</li>
+    </ul>
+  </div>
+  <div class="card green">
+    <h3 style="margin-top:0">🌈 寫在最後</h3>
+    <p>老師說他「看起來自信，內心卻自卑沒安全感」——這句話其實是好消息：他<b>想要好、在乎自己好不好</b>，只是還沒拿到工具。這份課程給的就是工具，而工具能不能用出來，取決於他每天感受到的那句話：<b>「就算你今天搞砸了，我們對你的愛一點都不會少。」</b>先有安全感，才有勇氣練習改變。慢慢來，比較快。💛</p>
+  </div>
+</section>
+
+<footer>
+  小勇士情緒成長計畫｜12 週家庭情緒管理課程 · 建議搭配列印張貼：情緒溫度計、崩潰急救 SOP、話術對照表、集點卡
+</footer>
+
+</div>
+</body>
+</html>
